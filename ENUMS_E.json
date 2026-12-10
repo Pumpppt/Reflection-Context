@@ -1,0 +1,12 @@
+{
+  "engine": "5.0",
+  "enums": [
+    { "enum": "EClassFlags", "type": "uint32", "source": "5.0:Runtime/CoreUObject/Public/UObject/ObjectMacros.h:174", "confidence": "estimate", "values": { "note": "values not re-read in 5.0; expected same table location as 4.26 — verify at runtime" } },
+    { "enum": "EObjectFlags", "type": "uint32", "source": "5.0:Runtime/CoreUObject/Public/UObject/ObjectMacros.h:487 (RF_*; RF_PendingKill=0x20000000 deprecated, RF_Garbage=0x40000000 deprecated)", "confidence": "estimate", "values": { "note": "values not re-read in 5.0 — verify at runtime" } },
+    { "enum": "EInternalObjectFlags", "type": "int32", "source": "5.0:Runtime/CoreUObject/Public/UObject/ObjectMacros.h:559", "confidence": "estimate", "values": { "note": "values not re-read in 5.0 — verify at runtime" } },
+    { "enum": "EPropertyFlags", "type": "uint64", "source": "5.0:Runtime/CoreUObject/Public/UObject/ObjectMacros.h:374 (CPF_*; CPF_AllFlags=0xFFFFFFFFFFFFFFFF)", "confidence": "estimate", "values": { "note": "values not re-read in 5.0 — verify at runtime" } },
+    { "enum": "EFunctionFlags", "type": "uint32", "source": "5.0:Runtime/CoreUObject/Public/UObject/Script.h:105", "confidence": "estimate", "values": { "note": "values not re-read in 5.0 — verify at runtime" } },
+    { "enum": "EClassCastFlags", "type": "uint64", "source": "5.0:Runtime/CoreUObject/Public/UObject/ObjectMacros.h:304 (CASTCLASS_*; CASTCLASS_AllFlags=0xFFFFFFFFFFFFFFFF)", "confidence": "estimate", "values": { "note": "values not re-read in 5.0 — verify at runtime" } }
+  ],
+  "deltas_5.1": "enum tables unchanged vs 5.0 (not re-verified; marked estimate)"
+}

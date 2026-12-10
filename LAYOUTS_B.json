@@ -1,0 +1,64 @@
+{
+  "engine": "4.21",
+  "structs": [
+    { "struct": "UObjectBase", "size_formula": "vptr(8)+ObjectFlags(4)+pad(4)+InternalIndex(4)+ClassPrivate(8)+NamePrivate(8)+OuterPrivate(8)=44", "members": [
+      { "name": "ObjectFlags", "type": "EObjectFlags", "size": 4, "align": 4, "offset_formula": "after vptr", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:51", "confidence": "certain" },
+      { "name": "InternalIndex", "type": "int32", "size": 4, "align": 4, "offset_formula": "after ObjectFlags", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:54", "confidence": "certain" },
+      { "name": "ClassPrivate", "type": "UClass*", "size": 8, "align": 8, "offset_formula": "after InternalIndex", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:57", "confidence": "certain" },
+      { "name": "NamePrivate", "type": "FName", "size": 8, "align": 8, "offset_formula": "after ClassPrivate", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:60", "confidence": "certain" },
+      { "name": "OuterPrivate", "type": "UObject*", "size": 8, "align": 8, "offset_formula": "after NamePrivate", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:63", "confidence": "certain" },
+      { "name": "StatID", "type": "TStatId", "size": 24, "align": 8, "offset_formula": "after OuterPrivate", "condition": "#if STATS || WITH_EDITORONLY_DATA", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectBase.h:66", "confidence": "certain" }
+    ], "notes": "No own virtuals beyond bases. UObjectBaseUtility adds 5 virtuals (slots 3-7)." },
+    { "struct": "UStruct", "size_formula": "SuperStruct(8)+Children(UField*,8)+PropertiesSize(4)+MinAlignment(4)+Script(TArray<uint8>24)+PropertyLink(UProperty*,8)+RefLink(8)+DestructorLink(8)+PostConstructLink(8)+ScriptObjectReferences(TArray<UObject*>24)", "members": [
+      { "name": "SuperStruct", "type": "UStruct*", "size": 8, "align": 8, "offset_formula": "after UField", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "Children", "type": "UField*", "size": 8, "align": 8, "offset_formula": "after SuperStruct", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "PropertiesSize", "type": "int32", "size": 4, "align": 4, "offset_formula": "after Children", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "MinAlignment", "type": "int32", "size": 4, "align": 4, "offset_formula": "after PropertiesSize", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "Script", "type": "TArray<uint8>*", "size": 8, "align": 8, "offset_formula": "after MinAlignment", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "PropertyLink", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after Script", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "RefLink", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after PropertyLink", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "DestructorLink", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after RefLink", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "PostConstructLink", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after DestructorLink", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "ScriptObjectReferences", "type": "TArray<UObject*>*", "size": 8, "align": 8, "offset_formula": "after PostConstructLink", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" }
+    ], "notes": "ChildProperties NOT present. Script is a pointer TArray<uint8>* (4.23+ uses by-value TArray)." },
+    { "struct": "UFunction", "size_formula": "UStruct + FunctionFlags(uint32)+NumParms(uint8)+ParmsSize(uint16)+ReturnValueOffset(uint16)+RPCId(uint16)+RPCResponseId(uint16)+FirstPropertyToInit(UProperty*)+Func(void*)", "members": [
+      { "name": "FunctionFlags", "type": "uint32", "size": 4, "align": 4, "offset_formula": "after UStruct", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "NumParms", "type": "uint8", "size": 1, "align": 1, "offset_formula": "after padding", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "ParmsSize", "type": "uint16", "size": 2, "align": 2, "offset_formula": "after NumParms", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "ReturnValueOffset", "type": "uint16", "size": 2, "align": 2, "offset_formula": "after ParmsSize", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "RPCId", "type": "uint16", "size": 2, "align": 2, "offset_formula": "after ReturnValueOffset", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "RPCResponseId", "type": "uint16", "size": 2, "align": 2, "offset_formula": "after RPCId", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "FirstPropertyToInit", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after RPCResponseId", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" },
+      { "name": "Func", "type": "void* (native)", "size": 8, "align": 8, "offset_formula": "private", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/Class.h", "confidence": "certain" }
+    ], "notes": "Invoke(UObject*, FFrame&, RESULT_DECL) present. 4.22 delta: UStruct gains FStructBaseChain (fast IsChildOf); UArrayProperty CountBytes const; FScriptSetHelper::FindElementPtrFromHash added." },
+    { "struct": "UProperty", "size_formula": "ArrayDim(4)+ElementSize(4)+PropertyFlags(EPropertyFlags uint64)+RepIndex(uint16)+BlueprintReplicationCondition(4)+Offset_Internal(4)+RepNotifyFunc(8)+PropertyLinkNext(8)+NextRef(8)+DestructorLinkNext(8)+PostConstructLinkNext(8)", "members": [
+      { "name": "ArrayDim", "type": "int32", "size": 4, "align": 4, "offset_formula": "after UField", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:54", "confidence": "certain" },
+      { "name": "ElementSize", "type": "int32", "size": 4, "align": 4, "offset_formula": "after ArrayDim", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:57", "confidence": "certain" },
+      { "name": "PropertyFlags", "type": "uint64", "size": 8, "align": 8, "offset_formula": "after ElementSize", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:60", "confidence": "certain" },
+      { "name": "RepIndex", "type": "uint16", "size": 2, "align": 2, "offset_formula": "after PropertyFlags", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:63", "confidence": "certain" },
+      { "name": "BlueprintReplicationCondition", "type": "TEnumAsByte<ELifetimeCondition>", "size": 4, "align": 4, "offset_formula": "private after RepIndex", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:66", "confidence": "certain" },
+      { "name": "Offset_Internal", "type": "int32", "size": 4, "align": 4, "offset_formula": "private", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:69", "confidence": "certain" },
+      { "name": "RepNotifyFunc", "type": "FName", "size": 8, "align": 8, "offset_formula": "after Offset_Internal", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:72", "confidence": "certain" },
+      { "name": "PropertyLinkNext", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after RepNotifyFunc", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:75", "confidence": "certain" },
+      { "name": "NextRef", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after PropertyLinkNext", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:78", "confidence": "certain" },
+      { "name": "DestructorLinkNext", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after NextRef", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:81", "confidence": "certain" },
+      { "name": "PostConstructLinkNext", "type": "UProperty*", "size": 8, "align": 8, "offset_formula": "after DestructorLinkNext", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UnrealType.h:84", "confidence": "certain" }
+    ], "notes": "EPropertyFlags is a named enum (CPF_*) in 4.21+. UBoolProperty extra: FieldSize/ByteOffset/ByteMask/FieldMask (uint8)." },
+    { "struct": "FUObjectItem", "size_formula": "Object(8)+Flags(4)+ClusterRootIndex(4)+SerialNumber(4)", "members": [
+      { "name": "Object", "type": "UObjectBase*", "size": 8, "align": 8, "offset_formula": "0", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectArray.h", "confidence": "certain" },
+      { "name": "Flags", "type": "int32", "size": 4, "align": 4, "offset_formula": "after Object", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectArray.h", "confidence": "certain" },
+      { "name": "ClusterRootIndex", "type": "int32", "size": 4, "align": 4, "offset_formula": "after Flags", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectArray.h", "confidence": "certain" },
+      { "name": "SerialNumber", "type": "int32", "size": 4, "align": 4, "offset_formula": "after ClusterRootIndex", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/UObjectArray.h", "confidence": "certain" }
+    ], "notes": "FChunkedFixedUObjectArray used; NumElementsPerChunk=64*1024=65536. GUObjectArray extern at UObjectArray.h. IndexToObject returns &ObjObjects[Index]." },
+    { "struct": "FName", "size_formula": "ComparisonIndex(int32)+Number(uint32)=8 shipping; DisplayIndex(int32) if WITH_CASE_PRESERVING_NAME; CompositeComparisonValue(uint64) if not", "members": [
+      { "name": "ComparisonIndex", "type": "NAME_INDEX (int32)", "size": 4, "align": 4, "offset_formula": "0", "condition": "always", "source": "4.21:Runtime/Core/Public/UObject/NameTypes.h:1111", "confidence": "certain" },
+      { "name": "Number", "type": "uint32", "size": 4, "align": 4, "offset_formula": "after ComparisonIndex", "condition": "always", "source": "4.21:Runtime/Core/Public/UObject/NameTypes.h:1120", "confidence": "certain" },
+      { "name": "DisplayIndex", "type": "NAME_INDEX", "size": 4, "align": 4, "offset_formula": "after Number", "condition": "#if WITH_CASE_PRESERVING_NAME", "source": "4.21:Runtime/Core/Public/UObject/NameTypes.h:1115", "confidence": "certain" },
+      { "name": "CompositeComparisonValue", "type": "uint64", "size": 8, "align": 8, "offset_formula": "instead of Number", "condition": "#if !WITH_CASE_PRESERVING_NAME", "source": "4.21:Runtime/Core/Public/UObject/NameTypes.h:1124", "confidence": "certain" }
+    ], "notes": "Global table TNameEntryArray max 2M names (4M in 4.22). WITH_CASE_PRESERVING_NAME defaults to WITH_EDITORONLY_DATA -> off in shipping." },
+    { "struct": "FWeakObjectPtr", "size_formula": "ObjectIndex(4)+ObjectSerialNumber(4)=8", "members": [
+      { "name": "ObjectIndex", "type": "int32", "size": 4, "align": 4, "offset_formula": "0", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/WeakObjectPtr.h:228", "confidence": "certain" },
+      { "name": "ObjectSerialNumber", "type": "int32", "size": 4, "align": 4, "offset_formula": "after ObjectIndex", "condition": "always", "source": "4.21:Runtime/CoreUObject/Public/UObject/WeakObjectPtr.h:229", "confidence": "certain" }
+    ], "notes": "FSoftObjectPath members: AssetPathName(FName)+SubPathString(FString). TSoftObjectPtr wraps FSoftObjectPtr. TScriptInterface: ObjectPointer(UObject*)+InterfacePointer(void*)." }
+  ]
+}
